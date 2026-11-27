@@ -4,6 +4,13 @@ Un traitement de texte desktop léger et moderne, pensé pour le travail de bure
 
 ![QuillDesk](build/icon.png)
 
+## Télécharger
+
+- **Windows** : récupère l'installateur ou la version portable dans les [Releases GitHub](https://github.com/mfroutchou/quill-desk/releases/latest).
+- **Linux** : construis l'AppImage ou le paquet `.deb` avec `npm run dist:linux` (voir plus bas).
+
+Les exécutables Windows ne sont pas signés avec un certificat EV : Windows peut afficher un avertissement SmartScreen. Clique sur **Informations complémentaires** puis **Exécuter quand même** pour lancer l'installation.
+
 ## Fonctionnalités
 
 ### Rédaction et mise en forme
@@ -55,11 +62,13 @@ npm run dev
 ```bash
 npm run dist          # tous les formats supportés par la machine
 npm run dist:linux    # AppImage + .deb
-npm run dist:win      # installateur NSIS
+npm run dist:win      # installateur NSIS + exe portable (sur Windows)
 npm run dist:mac      # .dmg
 ```
 
 Les artefacts sont générés dans `release/`.
+
+La GitHub Action `.github/workflows/build-windows.yml` construit automatiquement les exécutables Windows sur un runner `windows-latest` à chaque tag `v*` et publie les `.exe` dans la Release correspondante.
 
 ## Raccourcis clavier
 
